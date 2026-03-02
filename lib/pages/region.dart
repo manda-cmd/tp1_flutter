@@ -20,15 +20,17 @@ class _RegionsState extends State<Regions> {
 
           body:SizedBox(
             height: 400,
-            child: ListView(
-            children: regions.map((region){
-            return GestureDetector(
+            child: ListView.builder(
+              itemCount: regions.length,
+           itemBuilder: (context, index) {
+
+               return GestureDetector(
               onTap: (){
                 showDialog(context: context,
                 builder: (context) {
                   return AlertDialog(
                     title: Text("Disponibilité"),
-                    content: Text("RecycHub n'est pas encore disponible dans la region $region pour le moment"),
+                    content: Text("RecycHub n'est pas encore disponible dans la region ${regions[index]} pour le moment"),
                     actions: [
                       TextButton(
                         onPressed: (){
@@ -53,10 +55,12 @@ class _RegionsState extends State<Regions> {
                     border: Border.all(color: const Color.fromARGB(255, 32, 195, 26), strokeAlign: 3),
                     borderRadius: BorderRadius.circular( 24)
                   ),
-                child: Text(region, style: TextStyle( color: const Color.fromARGB(255, 3, 71, 5), fontSize: 18 , fontWeight: FontWeight.bold) ,)
+                child: Text(regions[index], style: TextStyle( color: const Color.fromARGB(255, 3, 71, 5), fontSize: 18 , fontWeight: FontWeight.bold) ,)
               ),
             );
-                     }).toList(),
+           },
+         
+                    
             
                   ),
           ),
