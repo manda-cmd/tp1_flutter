@@ -1,3 +1,6 @@
+import 'package:first_project/pages/formulaire.dart';
+import 'package:first_project/pages/home_page.dart';
+import 'package:first_project/pages/listes_demandes.dart';
 import 'package:flutter/material.dart';
 
 class Regions extends StatefulWidget {
@@ -19,7 +22,7 @@ class _RegionsState extends State<Regions> {
         ),
 
           body:SizedBox(
-            height: 400,
+            // height: 400,
             child: ListView.builder(
               itemCount: regions.length,
            itemBuilder: (context, index) {
@@ -34,7 +37,10 @@ class _RegionsState extends State<Regions> {
                     actions: [
                       TextButton(
                         onPressed: (){
-                          Navigator.pop(context);
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => Formulaire()),
+                          );
                         },
                         child:  Text('OK'),
                       ),
@@ -64,7 +70,37 @@ class _RegionsState extends State<Regions> {
             
                   ),
           ),
-
+bottomNavigationBar:  BottomNavigationBar(
+showSelectedLabels: true,
+        showUnselectedLabels: true,
+         type: BottomNavigationBarType.fixed,
+       backgroundColor: const Color.fromARGB(255, 238, 242, 240),
+        items:[
+        BottomNavigationBarItem (icon: IconButton(onPressed: (){
+             Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => HomePage()),
+                                );
+        }, icon: Icon(Icons.home, size: 30, color: const Color.fromARGB(255, 41, 105, 73),)), label: "Home"),
+        BottomNavigationBarItem(icon: IconButton(onPressed: (){
+            Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => HomePage()),
+                                  );
+        }, icon: Icon(Icons.price_change_outlined, size: 30, color: const Color.fromARGB(255, 36, 117, 76),)), label: "Tarifs"),
+        BottomNavigationBarItem(icon: IconButton(onPressed: (){
+            Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => ListesDemandes()),
+                                  );
+        }, icon: Icon(Icons.history, size: 30, color: const Color.fromARGB(255, 33, 93, 63),)), label: "Info"), 
+        BottomNavigationBarItem(icon: IconButton(onPressed: (){
+            Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => ListesDemandes()),
+                                  );
+        }, icon: Icon(Icons.settings, size: 30, color: const Color.fromARGB(255, 43, 111, 66),)), label: "Settings"), 
+      ]),
     );
   }
 }

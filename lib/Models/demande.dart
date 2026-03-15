@@ -1,4 +1,5 @@
 class Demande{
+  int? id;
   String nom;
   String prenom;
   String numero;
@@ -6,6 +7,7 @@ class Demande{
 
 
   Demande({
+    this.id,
     required this.nom,
     required this.prenom,
     required this.numero,

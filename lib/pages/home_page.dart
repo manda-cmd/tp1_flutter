@@ -1,6 +1,8 @@
 import 'package:first_project/main.dart';
 import 'package:first_project/pages/formulaire.dart';
-import 'package:first_project/pages/region.dart';
+import 'package:first_project/pages/listes_demandes.dart';
+// import 'package:first_project/pages/listes_demandes.dart';
+// import 'package:first_project/pages/region.dart';
 import 'package:flutter/material.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
@@ -28,12 +30,25 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 24, 218, 30).withOpacity(0.6),
+        backgroundColor:   const Color.fromARGB(255, 185, 241, 188).withOpacity(0.6),
+        leading: IconButton(onPressed: (){}, icon: 
+        Icon(Icons.menu, color: const Color.fromARGB(255, 5, 110, 49),)),
         title: const Text("RecycHub", style:TextStyle(color:Color.fromARGB(255, 5, 110, 49), fontWeight: FontWeight.bold)),
         actions: [
-          Icon(Icons.search),
-          Icon(Icons.account_circle),
-          Icon(Icons.more_vert),
+         Container(
+          child: Row(
+            children: [
+              IconButton(onPressed: (){}, icon: 
+               Icon(Icons.search, color: const Color.fromARGB(255, 5, 110, 49),),
+          ),
+          IconButton(onPressed: (){}, icon:
+           Icon(Icons.account_circle, color: const Color.fromARGB(255, 5, 110, 49),),
+         ),
+         IconButton(onPressed: (){}, icon: 
+          Icon(Icons.more_vert, color: const Color.fromARGB(255, 5, 110, 49),)),
+            ],
+          ),
+         )
         ],
       ),
       body:  Container(
@@ -66,7 +81,7 @@ class _HomePageState extends State<HomePage> {
              ),
              SizedBox(height: 20),
               Text("Des ordures qui vous dérange ?",  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: const Color.fromARGB(255, 71, 209, 75))),
-              SizedBox(height: 20),
+           SizedBox(height: 20),
               GestureDetector(
         
                 onTap: (){
@@ -74,7 +89,7 @@ class _HomePageState extends State<HomePage> {
                       context,
                      MaterialPageRoute(builder: (context) =>
                      
-                       Formulaire()),
+                      Formulaire()),
         
                      );
                 },
@@ -91,25 +106,9 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               SizedBox(height: 20),
-               GestureDetector(
-                 onTap: (){
-                    Navigator.push(
-                      context,
-                     MaterialPageRoute(builder: (context) =>
-                     
-                       Regions()),
-        
-                     );
-                },
-                 child: Container(
-                  decoration: BoxDecoration(
-                    color: const Color.fromARGB(255, 218, 234, 218).withOpacity(0.5),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                   padding: EdgeInsets.all( 12),
-                   height: 50,
-                  child: Text("Choisissez votre region", style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: const Color.fromARGB(255, 71, 209, 75)))),
-               ),
+              
+               SizedBox(height: 20),
+              
               SizedBox(height: 20),
               Text("Types de dchets ", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: const Color.fromARGB(255, 53, 70, 54))),
               SizedBox(height: 20),
@@ -176,13 +175,35 @@ class _HomePageState extends State<HomePage> {
   // ),
 
        BottomNavigationBar(
-
-       backgroundColor: const Color.fromARGB(255, 98, 243, 103),
+showSelectedLabels: true,
+        showUnselectedLabels: true,
+         type: BottomNavigationBarType.fixed,
+       backgroundColor: const Color.fromARGB(255, 219, 246, 232),
         items:[
-        BottomNavigationBarItem(icon: Icon(Icons.home, size: 30, color: const Color.fromARGB(255, 180, 184, 181),), label: "Home"),
-        BottomNavigationBarItem(icon: Icon(Icons.price_change_outlined, size: 30, color: const Color.fromARGB(255, 178, 181, 178), ), label: "Price"), 
-        BottomNavigationBarItem(icon: Icon(Icons.history, size: 30, color: const Color.fromARGB(255, 180, 184, 181),), label: "Info"), 
-        BottomNavigationBarItem(icon: Icon(Icons.settings, size: 30, color: const Color.fromARGB(255, 180, 184, 181),), label: "Settings"), 
+        BottomNavigationBarItem (icon: IconButton(onPressed: (){
+             Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(builder: (context) => HomePage()),
+                                );
+        }, icon: Icon(Icons.home, size: 30, color: const Color.fromARGB(255, 41, 105, 73),)), label: "Home"),
+        BottomNavigationBarItem(icon: IconButton(onPressed: (){
+            Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => HomePage()),
+                                  );
+        }, icon: Icon(Icons.price_change_outlined, size: 30, color: const Color.fromARGB(255, 36, 117, 76),)), label: "Tarifs"),
+        BottomNavigationBarItem(icon: IconButton(onPressed: (){
+            Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => ListesDemandes()),
+                                  );
+        }, icon: Icon(Icons.history, size: 30, color: const Color.fromARGB(255, 33, 93, 63),)), label: "Info"), 
+        BottomNavigationBarItem(icon: IconButton(onPressed: (){
+            Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => ListesDemandes()),
+                                  );
+        }, icon: Icon(Icons.settings, size: 30, color: const Color.fromARGB(255, 43, 111, 66),)), label: "Settings"), 
       ]),
       
     );
@@ -200,10 +221,22 @@ database = await openDatabase(
         nom TEXT,
         prenom TEXT,
         numero TEXT,
-        address TEXT,
+        address TEXT
+      )
+    ''');
+     db.execute('''
+      CREATE TABLE utilisateurs(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nom TEXT,
+        email TEXT,
+        motdepasse TEXT
+      )
       )
     ''');
   },
+ 
+   
+
 );
 
 
